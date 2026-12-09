@@ -1,11 +1,17 @@
 {
   "scripts": {
     "build": "cross-env REACT_APP_ENV=dev umi build",
+    "check": "node tools/check.mjs",
     "dev": "umi dev",
-    "postinstall": "umi setup",
+    "docs": "node tools/juejin-reader/cli.mjs",
+    "docs:pull": "node tools/juejin-reader/cli.mjs pull",
+    "docs:status": "node tools/juejin-reader/cli.mjs status",
     "lint-staged": "lint-staged",
+    "new:demo": "node tools/new-demo.mjs",
+    "postinstall": "umi setup",
     "setup": "umi setup",
-    "start": "cross-env REACT_APP_ENV=dev npm run dev"
+    "start": "cross-env REACT_APP_ENV=dev npm run dev",
+    "typecheck": "tsc --noEmit"
   },
   "lint-staged": {
     "*.{js,jsx,ts,tsx,css,less}": [

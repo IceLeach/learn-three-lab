@@ -10,7 +10,7 @@ const Guide: React.FC = () => {
         <Typography.Title level={2}>导航</Typography.Title>
         <Typography.Paragraph>
           <ul>
-            <li><Link to='/cube'>第一个 3D 场景 & dat.gui 可视化调试</Link></li>
+            <li><Link to='/cube'>第一个 3D 场景：Scene / Camera / Renderer</Link></li>
           </ul>
         </Typography.Paragraph>
       </Typography>

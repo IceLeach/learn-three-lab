@@ -14,6 +14,8 @@ const ROUTE_BASE = envConfig.ROUTE_BASE ?? '/';
 
 export default defineConfig({
   hash: true,
+  // Umi 4 + esbuild 多 chunk 时会报 helper 冲突，开启后把 helper 收敛到 IIFE
+  esbuildMinifyIIFE: true,
   title: false,
   routes,
   define: {

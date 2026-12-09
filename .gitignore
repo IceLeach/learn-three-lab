@@ -9,3 +9,11 @@
 /src/.umi-test
 /dist
 .swc
+.tmp
+
+# AI 项目记忆的运行时内容（Cookie 与付费正文缓存不提交）
+/memory/.auth/*
+!/memory/.auth/.gitkeep
+/memory/cache/*
+!/memory/cache/.gitkeep
+/memory/cache/juejin/_exports/*

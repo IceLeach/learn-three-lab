@@ -1,0 +1,133 @@
+# 学习进度
+
+> 每次学习/开发结束更新本文件。日期统一用 Asia/Shanghai。状态：⬜ 未开始 / 🔄 进行中 / ✅ 完成 / ⏸ 暂停。
+
+## 总览
+
+| 模块 | 主题 | 状态 | Demo | 笔记 |
+| --- | --- | --- | --- | --- |
+| M00 | 工程基线 | ✅ | `/cube` | [000-项目基线.md](./notes/000-项目基线.md) |
+| M01 | 渲染三件套与动画循环 | 🔄 | `/cube`（第 4 节基线） | [001-第一个3D场景.md](./notes/001-第一个3D场景.md) |
+| M02 | 几何体与变换 | ⬜ | — | ⬜ |
+| M03 | 材质 | ⬜ | — | ⬜ |
+| M04 | 光照与阴影 | ⬜ | — | ⬜ |
+| M05 | 纹理与颜色管理 | ⬜ | — | ⬜ |
+| M06 | 相机与控制器 | ⬜ | — | ⬜ |
+| M07 | 场景图与动画系统 | ⬜ | — | ⬜ |
+| M08 | 模型加载 | ⬜ | — | ⬜ |
+| M09 | 交互与拾取 | ⬜ | — | ⬜ |
+| M10 | 性能与大量物体 | ⬜ | — | ⬜ |
+| M11 | Shader 入门 | ⬜ | — | ⬜ |
+| M12 | 后处理与渲染管线 | ⬜ | — | ⬜ |
+| M13 | 综合项目 | ⬜ | — | ⬜ |
+
+## 本轮目标（2026-12-09）
+
+- [x] 阅读项目，摸清 Umi/React/three 结构
+- [x] 建立 `memory/` 长期记忆
+- [x] 开发带缓存的小册读取工具，并验证目录/正文/批量/导出/离线
+- [x] 增加 demo 脚手架与项目体检工具
+- [x] 获取可用的小册访问方式（已购 Cookie 验证通过）
+- [x] 按第 4 节重构 `Cube`：cleanup / resize / DPR（首轮）
+- [ ] 第 5 节：加回 lil-gui 调试面板
+- [ ] 第 6 节：校准 fov / 视椎体
+
+## 会话日志
+
+### 2026-12-09 · 工具与记忆基线
+
+**做了什么**
+
+- 通读项目：Umi 4 + React 19 + antd 6 + three 0.187，路由在 `config/routes.ts`，目前只有 `/`（Guide）和 `/cube`（Cube）。
+- 分析 `Cube`：核心流程正确，但缺少 rAF 取消、controls/renderer dispose、ResizeObserver 和 DPR 处理。
+- 新增 `tools/juejin-reader/`：掘金小册 API 读取 + Markdown + 本地缓存 + Cookie 登录，支持 `catalog/read/pull/search/export/cache`。
+- 新增 `tools/new-demo.mjs`：一键生成 Three.js 页面并注册路由/导航。
+- 新增 `tools/check.mjs`：路由/页面/记忆/缓存/类型检查。
+- 建立 `memory/`：PROJECT / LEARNING-PLAN / PROGRESS / DECISIONS / QUESTIONS / notes。
+- 验证读取工具：用公开小册《MySQL 是怎样运行的》跑通目录、正文、付费章节空正文识别、缓存命中、离线读取、批量抓取、导出和搜索。
+- 验证脚手架：生成 `SmokeTest` 页面 + 路由 + 导航，`tsc --noEmit` 通过后已还原并删除测试文件。
+- 验证关键事实：README 指向的小册 `7481132169944498226` 接口返回 `8009 该课程已下架`，匿名不可读，且已不在作者公开小册列表中。
+- 修复了 `src`/`src/pages` 缺失的 WRITE_OWNER（Windows 权限诊断脚本），但 DSH 沙箱令牌对既有 `src` 的写权限仍缺失：在沙箱内跑脚手架/构建需要完整权限，用户本机终端不受影响。
+- 修复构建：首次 `npm run build` 在 `esbuildHelperChecker` 报 helper 冲突，按提示在 `config/config.ts` 开启 `esbuildMinifyIIFE: true`，重新构建通过（退出码 0）。
+
+**结论/风险**
+
+- 读取工具本身可用；目标小册能否读取取决于账号是否仍有权限 + Cookie。需要用户确认（Q1）。
+- 测试产生的 MySQL 缓存已清理，避免污染学习记忆。
+- 本机 PowerShell 执行策略拦截 `npm.ps1`/`yarn.ps1`，验证时改用 `node` 直接跑脚本；后续命令用 `npm.cmd`。
+
+**下一步**
+
+1. 用户提供 Cookie（`npm run docs -- login`）或确认替代资料。
+2. 若小册可读：`catalog` 拿到目录，回填 `LEARNING-PLAN.md` 的章节映射。
+3. 若不可读：改用 three 官方文档 + examples，先推进 M01。
+4. 重构 `Cube`：cleanup、ResizeObserver、DPR，写 `001-渲染三件套.md`。
+
+### 2026-12-09 · 小册访问验证 + 目录落库
+
+**做了什么**
+
+- 用户写入已购 Cookie 后执行 `status --ping`：接口返回《Three.js 通关秘籍》，`is_buy = true`，状态 1。
+- `catalog` 成功：共 **300 节**，作者字段为“账号基本不登录可以加我微信”。
+- 实测正文读取：
+  - `read 4`《第一个 3D 场景》：11,480 字符，二次读取 `fromCache = true`；
+  - `read 5`《dat.gui 可视化调试》：8,174 字符；
+  - `read 300`《VR 全景看房（五）》：3,026 字符；
+  - `read intro`《小册介绍》：3,333 字符。
+- 缓存统计：1 本 / 4 节 / 35.5 KB。
+- 生成 [BOOK-CATALOG.md](./BOOK-CATALOG.md)（仅标题，312 行），并回填 [LEARNING-PLAN.md](./LEARNING-PLAN.md) 的模块映射与项目线。
+- 结论：匿名 404/`8009` 只是未登录视角；已购 Cookie 完全可读，Q1 关闭。
+
+**风险/注意**
+
+- 不要 `pull` 全 300 节：会产生 300 次请求且缓存体积大。按学习进度 `read N` 按需缓存，或用 `pull --limit` 分批。
+- 第 264 节标题在小册里也写作“（十二）”，是作者原文笔误，按序号引用即可。
+- 缓存/续读依赖 `memory/.auth/juejin.cookie`，过期后重新 `login`。
+
+**下一步**
+
+1. 精读第 6 节《深入理解透视相机和视椎体》，对照 `Cube` 的相机参数。
+2. 精读第 19 节《场景遍历和世界坐标》，为 M02 打基础。
+3. 重构 `Cube`：cleanup、ResizeObserver、DPR，写 `001-渲染三件套.md`。
+4. 视需要再读第 32 节《OrbitControls 的常用属性方法》。
+
+### 2026-12-09 · 第 4 节：第一个 3D 场景
+
+**做了什么**
+
+- 按小册第 4 节重写 `/cube`：Scene、BoxGeometry + MeshLambertMaterial、AxesHelper、PointLight、PerspectiveCamera、WebGLRenderer、OrbitControls、rAF 循环。
+- 按 React 生命周期补齐：ResizeObserver、aspect 更新、DPR 上限 2、完整 cleanup。
+- 有意去掉 lil-gui（第 5 节再加回），让第 4 节保持最小可理解。
+- 写 [001-第一个3D场景.md](./notes/001-第一个3D场景.md)：心智模型、7 个概念、原生 vs React 对照、踩坑、8 道自测、7 个动手练习。
+- 验证：`tsc --noEmit` 通过；`npm run build` 通过（退出码 0）；`read 4 --offline` 命中永久缓存。
+- 视觉验证：启动 dev server 后用无头 Chrome 截图 `/cube`，橙色立方体、坐标轴、光照渐变均正常；截图存 [notes/assets/001-cube.png](./notes/assets/001-cube.png)。
+- 缓存策略调整：小册已完结，正文缓存改为永久（D012）。
+
+**本轮结论**
+
+- 第 4 节的核心不是“写出立方体”，而是建立 Scene 树 + Camera 视椎体 + Renderer 输出的心智模型。
+- React 里最容易忽略的是卸载清理；这是与小册原生页面的最大差异。
+
+**下一步**
+
+1. 用户完成笔记里的动手练习，确认 fov / 相机位置 / 灯光方向的手感。
+2. 第 5 节：给 `/cube` 加 lil-gui，绑定颜色、位置、灯光强度。
+3. 第 6 节：精读透视相机与视椎体，回头校准相机参数。
+
+## 章节/主题记录
+
+| 日期 | 主题 | Demo | 关键收获 | 笔记 |
+| --- | --- | --- | --- | --- |
+| 2026-12-09 | 项目基线 | `/cube` | 理解了现有渲染流程与 5 处待改进点 | [000](./notes/000-项目基线.md) |
+| 2026-12-09 | 第一个 3D 场景（第 4 节） | `/cube` | Scene/Camera/Renderer 分工、视椎体、r155+ 光照单位 | [001](./notes/001-第一个3D场景.md) |
+
+## 待办池
+
+- [x] M01：`Cube` 第 4 节基线重构（cleanup / resize / DPR）
+- [ ] 第 5 节：lil-gui 面板（颜色、位置、灯光强度）
+- [ ] 精读小册 6 / 19 / 32，并做笔记
+- [ ] 给 `ThreePage` 增加可选的 `onResize`/状态槽？先不抽象，避免过度设计
+- [ ] M02：`GeometryPlayground`
+- [ ] 建立“性能基线”记录表（draw calls / triangles / fps）
+- [x] 小册目录映射表（见 LEARNING-PLAN）
+- [ ] 视需要引入 `stats.js` 或自写 FPS 面板（不新增依赖优先）
