@@ -5,6 +5,7 @@ export default [
     routes: [
       { path: '/', component: './Guide' },
       { path: '/cube', component: './Cube' },
+      { path: '/camera-frustum', component: './CameraFrustum' },
     ],
   },
 ];

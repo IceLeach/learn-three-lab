@@ -7,7 +7,7 @@
 | 模块 | 主题 | 状态 | Demo | 笔记 |
 | --- | --- | --- | --- | --- |
 | M00 | 工程基线 | ✅ | `/cube` | [000-项目基线.md](./notes/000-项目基线.md) |
-| M01 | 渲染三件套与动画循环 | 🔄 | `/cube`（第 4 节基线） | [001-第一个3D场景.md](./notes/001-第一个3D场景.md) |
+| M01 | 渲染三件套与动画循环 | 🔄 | `/cube`、`/camera-frustum` | [001](./notes/001-第一个3D场景.md) · [002](./notes/002-dat-gui可视化调试.md) · [003](./notes/003-透视相机与视椎体.md) |
 | M02 | 几何体与变换 | ⬜ | — | ⬜ |
 | M03 | 材质 | ⬜ | — | ⬜ |
 | M04 | 光照与阴影 | ⬜ | — | ⬜ |
@@ -29,8 +29,9 @@
 - [x] 增加 demo 脚手架与项目体检工具
 - [x] 获取可用的小册访问方式（已购 Cookie 验证通过）
 - [x] 按第 4 节重构 `Cube`：cleanup / resize / DPR（首轮）
-- [ ] 第 5 节：加回 lil-gui 调试面板
-- [ ] 第 6 节：校准 fov / 视椎体
+- [x] 第 5 节：加回 lil-gui 调试面板
+- [x] 第 6 节：校准 fov / 视椎体
+- [ ] 第 7 节：BufferGeometry（M02 开始）
 
 ## 会话日志
 
@@ -114,18 +115,71 @@
 2. 第 5 节：给 `/cube` 加 lil-gui，绑定颜色、位置、灯光强度。
 3. 第 6 节：精读透视相机与视椎体，回头校准相机参数。
 
+### 2026-12-10 · 第 5 节：dat.gui 可视化调试
+
+**做了什么**
+
+- 用户完成第 4 节三个练习：fov 大小、相机位置、灯光与材质，回答基本正确；已在笔记 002 里补充更精确的解释。
+- 给 `/cube` 加 `lil-gui`：立方体（颜色/线框/位置）、灯光（颜色/强度/位置）、相机（fov/自动旋转）、重置场景。
+- fov 控件接 `onChange(() => camera.updateProjectionMatrix())`；重置后 `controllersRecursive().updateDisplay()` 同步面板。
+- cleanup 增加 `gui.destroy()`，避免路由切换后面板叠加。
+- 写 [002-dat-gui可视化调试.md](./notes/002-dat-gui可视化调试.md)：控件类型表、onChange/updateDisplay 两个同步点、踩坑、自测、7 个练习。
+- 验证：`tsc --noEmit` 通过；`npm run build` 通过；dev server + 无头 Chrome 截图，面板四个分组均正常显示（截图存 [notes/assets/002-dat-gui.png](./notes/assets/002-dat-gui.png)）。
+
+**本轮结论**
+
+- 第 5 节的核心不是“会用 GUI”，而是理解**数据源 → 控件 → 场景对象**三者的同步方向：控件改对象自动生效；代码改对象后要 `updateDisplay()`。
+- fov 控件把第 4 节的观察变成了可交互实验，两个知识点连起来了。
+
+**下一步**
+
+1. 用户完成 002 的练习，尤其是自己加“坐标轴显示”和“背景色”控件。
+2. 第 6 节：透视相机与视椎体，解释 fov 对透视强度、裁剪和 aspect 的影响。
+3. 然后进入第 7 节 BufferGeometry，开始 M02。
+
+### 2026-12-11 · 第 6 节：透视相机与视椎体
+
+**用户练习复盘**
+
+- 第 5 节练习：坐标轴 checkbox、背景色控件都已加好，`tsc` 通过。
+- 发现一个典型遗漏：新增控件没有纳入“重置场景”，点重置后坐标轴/背景色不会恢复。
+- 已把两个控件收进“场景”分组，并把 `axesHelper.visible` 与 `backgroundState.color` 纳入重置；`obj` 改名为语义化的 `backgroundState`，`onChange` 补上括号。
+- fov 练习回答正确：20→100 占比变小、广角效应变大。
+
+**做了什么**
+
+- 新增 `/camera-frustum`：主相机 + `debugCamera` + `CameraHelper`，GUI 调 fov/aspect/near/far。
+- 关键同步：`debugCamera.updateProjectionMatrix()` + `cameraHelper.update()`；`near >= far` 时自动修正。
+- 写 [003-透视相机与视椎体.md](./notes/003-透视相机与视椎体.md)：6 个平面、可视高度公式、near/far 裁剪、双相机原因、踩坑、自测、7 个练习。
+- 验证：`tsc --noEmit` 通过；dev server + 无头 Chrome 截图，视椎体线框与面板正常（[notes/assets/003-camera-frustum.png](./notes/assets/003-camera-frustum.png)）；`/cube` 场景分组正常。
+
+**本轮结论**
+
+- 视椎体不是抽象概念：`fov` 控制上下张角，`aspect` 控制左右，`near/far` 控制前后；距离 `d` 处的可视高度 = `2*d*tan(fov/2)`。
+- “加控件”不是结束：新增可调状态必须同时考虑初始化、重置、清理和面板同步。
+
+**下一步**
+
+1. 用户完成 003 的练习，尤其是给 `debugCamera.position.z` 加滑条。
+2. 第 7 节 BufferGeometry：顶点、索引、法线、UV，手写三角形/立方体。
+3. 然后第 8 节点/线/网格模型，进入 M02。
+
 ## 章节/主题记录
 
 | 日期 | 主题 | Demo | 关键收获 | 笔记 |
 | --- | --- | --- | --- | --- |
 | 2026-12-09 | 项目基线 | `/cube` | 理解了现有渲染流程与 5 处待改进点 | [000](./notes/000-项目基线.md) |
 | 2026-12-09 | 第一个 3D 场景（第 4 节） | `/cube` | Scene/Camera/Renderer 分工、视椎体、r155+ 光照单位 | [001](./notes/001-第一个3D场景.md) |
+| 2026-12-10 | dat.gui 可视化调试（第 5 节） | `/cube` | 控件类型、onChange、updateDisplay、GUI 销毁 | [002](./notes/002-dat-gui可视化调试.md) |
+| 2026-12-11 | 透视相机与视椎体（第 6 节） | `/camera-frustum` | 视椎体 6 平面、near/far 裁剪、CameraHelper 双相机 | [003](./notes/003-透视相机与视椎体.md) |
 
 ## 待办池
 
 - [x] M01：`Cube` 第 4 节基线重构（cleanup / resize / DPR）
-- [ ] 第 5 节：lil-gui 面板（颜色、位置、灯光强度）
-- [ ] 精读小册 6 / 19 / 32，并做笔记
+- [x] 第 5 节：lil-gui 面板（颜色、位置、灯光强度）
+- [x] 第 6 节：透视相机与视椎体
+- [ ] 第 7 节：BufferGeometry 手写三角形
+- [ ] 精读小册 19 / 32，并做笔记
 - [ ] 给 `ThreePage` 增加可选的 `onResize`/状态槽？先不抽象，避免过度设计
 - [ ] M02：`GeometryPlayground`
 - [ ] 建立“性能基线”记录表（draw calls / triangles / fps）

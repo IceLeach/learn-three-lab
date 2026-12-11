@@ -4,7 +4,7 @@
 
 学习路径参考神光大佬的 [Three.js 通关秘籍](https://juejin.cn/book/7481132169944498226)。
 
-> 2026-12-09 起，该小册匿名访问返回 `8009 该课程已下架`；但**已购账号 + 登录 Cookie 已验证可正常读取，共 300 节**。目录快照见 [memory/BOOK-CATALOG.md](./memory/BOOK-CATALOG.md)。
+> 该小册匿名访问返回 `8009 该课程已下架`；但**已购账号 + 登录 Cookie 已验证可正常读取，共 300 节**。目录快照见 [memory/BOOK-CATALOG.md](./memory/BOOK-CATALOG.md)。
 
 ## 使用方式
 
@@ -49,14 +49,14 @@ npm run new:demo -- ShadowDemo --title "光照与阴影"
 
 多轮学习靠 `memory/` 恢复上下文，而不是靠聊天记录：
 
-| 文件 | 内容 |
-| --- | --- |
-| [memory/PROJECT.md](./memory/PROJECT.md) | 技术栈、目录、Demo 约定、常见坑 |
-| [memory/LEARNING-PLAN.md](./memory/LEARNING-PLAN.md) | 系统学习路线与验收标准 |
-| [memory/PROGRESS.md](./memory/PROGRESS.md) | 当前进度、会话日志、下一步 |
-| [memory/DECISIONS.md](./memory/DECISIONS.md) | 关键技术决策 |
-| [memory/QUESTIONS.md](./memory/QUESTIONS.md) | 待确认问题 |
-| [memory/notes/](./memory/notes/) | 章节/主题学习笔记 |
+| 文件                                                 | 内容                            |
+| ---------------------------------------------------- | ------------------------------- |
+| [memory/PROJECT.md](./memory/PROJECT.md)             | 技术栈、目录、Demo 约定、常见坑 |
+| [memory/LEARNING-PLAN.md](./memory/LEARNING-PLAN.md) | 系统学习路线与验收标准          |
+| [memory/PROGRESS.md](./memory/PROGRESS.md)           | 当前进度、会话日志、下一步      |
+| [memory/DECISIONS.md](./memory/DECISIONS.md)         | 关键技术决策                    |
+| [memory/QUESTIONS.md](./memory/QUESTIONS.md)         | 待确认问题                      |
+| [memory/notes/](./memory/notes/)                     | 章节/主题学习笔记               |
 
 ## 小册读取工具（登录 + 缓存）
 

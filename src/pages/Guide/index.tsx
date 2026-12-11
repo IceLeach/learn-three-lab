@@ -11,6 +11,7 @@ const Guide: React.FC = () => {
         <Typography.Paragraph>
           <ul>
             <li><Link to='/cube'>第一个 3D 场景：Scene / Camera / Renderer</Link></li>
+            <li><Link to='/camera-frustum'>深入理解透视相机与视椎体</Link></li>
           </ul>
         </Typography.Paragraph>
       </Typography>

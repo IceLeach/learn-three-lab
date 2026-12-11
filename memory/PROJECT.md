@@ -86,17 +86,29 @@ antd `Typography` 导航页，列出所有 demo 的 `<Link>`。新增 demo 时�
 - `PerspectiveCamera(60, aspect, 1, 1000)`，相机在 `(200,200,200)` 看向原点。
 - `WebGLRenderer({ antialias: true })`，DPR 上限 2，canvas CSS 100% × 100% append 到 `ThreePage` 容器。
 - `OrbitControls`：鼠标拖动旋转、滚轮缩放。
+- `lil-gui` 调试面板（第 5 节）：立方体颜色/线框/位置、灯光颜色/强度/位置、相机 fov/自动旋转、场景坐标轴/背景色、重置场景。
 - `requestAnimationFrame` 渲染循环。
 
 已按 React 生命周期补齐：
 
 - `ResizeObserver` 监听容器，更新 `renderer.setSize` 与 `camera.aspect`；
-- 卸载时取消 rAF、断开 observer、`controls.dispose()`、geometry/material/renderer dispose、移除 canvas。
+- 卸载时取消 rAF、断开 observer、`gui.destroy()`、`controls.dispose()`、geometry/material/renderer dispose、移除 canvas。
 
-有意留到下一节：
+下一节：
 
-- `lil-gui` 调试面板（第 5 节）；
-- 更深入地校准 fov / 视椎体参数（第 6 节）。
+- 第 6 节《深入理解透视相机和视椎体》：校准 fov / aspect / near / far 的直觉。
+
+### `/camera-frustum` CameraFrustum（小册第 6 节）
+
+2026-12-11 新增，用于把透视相机的视椎体可视化：
+
+- 主相机 `PerspectiveCamera(60, aspect, 1, 2000)` 位于 `(320,240,380)`，看向 `(0,0,-120)`，作为观察者。
+- 被观察相机 `debugCamera = PerspectiveCamera(20, 16/9, 100, 300)`，默认在原点朝 -z。
+- `CameraHelper(debugCamera)` 画出视椎体线框。
+- `AxesHelper(300)` 提供空间参照。
+- GUI：fov / aspect / near / far、显示视椎体/坐标轴、重置。
+- 改参数时同时调用 `debugCamera.updateProjectionMatrix()` 与 `cameraHelper.update()`；`near >= far` 时自动修正 far。
+- 清理：helper 的 geometry/material、GUI、controls、renderer 全部释放。
 
 ### 基线渲染参数（three r187）
 
