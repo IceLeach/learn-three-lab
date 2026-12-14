@@ -125,11 +125,24 @@ antd `Typography` 导航页，列出所有 demo 的 `<Link>`。新增 demo 时�
 
 2026-12-14 新增，用于对比三种渲染方式：
 
-- 同一份 4 个顶点（居中正方形），分别创建 `Points`、`Line`、`LineLoop`、`LineSegments`、`Mesh`。
+- 同一份顶点（初始 4 个，练习后 6 个）分别创建 `Points`、`Line`、`LineLoop`、`LineSegments`、`Mesh`。
 - 点/线使用不带索引的 geometry；`Mesh` 使用带索引的 geometry（2 个三角形）。
+- 另加 `PlaneMesh`（`PlaneGeometry(100,100,2,3)`）作为分段对比。
 - GUI：渲染方式下拉、点大小、Mesh 线框、面剔除（FrontSide/DoubleSide/BackSide）、坐标轴、重置。
-- 图元信息只读显示：4 个点 / 3 条线段 / 4 条线段 / 2 条线段 / 2 个三角形。
-- 清理：两份 geometry、5 个材质、GUI、controls、renderer 全部释放。
+- 图元信息只读显示：6 个点 / 5 条线段 / 6 条线段 / 3 条线段 / 2 个三角形 / 12 个三角形。
+- 清理：两份 geometry、planeGeometry、5 个材质、GUI、controls、renderer 全部释放。
+
+### `/mountain-terrain` MountainTerrain（小册第 9 节）
+
+2026-12-14 新增，BufferGeometry 的第一个综合实战：
+
+- `PlaneGeometry(300,300,100,100)`，101×101 = 10201 顶点、20000 三角形。
+- `simplex-noise` 的 `createNoise2D()` 根据 x/y 生成连续高度。
+- `rotateX(-Math.PI/2)` 把 XY 平面转成 XZ 地形。
+- GUI：噪声缩放、高度、起伏动画、自动旋转、线框、颜色、坐标轴、重置。
+- 动画用 `Math.sin(time + x)` 叠加，每帧 `positions.needsUpdate = true`。
+- 使用 `MeshBasicMaterial` 线框，暂不处理法线；换受光材质需 `computeVertexNormals()`。
+- 清理：geometry、material、GUI、controls、renderer 全部释放。
 
 ### 基线渲染参数（three r187）
 

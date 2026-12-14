@@ -8,6 +8,7 @@ export default [
       { path: '/camera-frustum', component: './CameraFrustum' },
       { path: '/geometry-basics', component: './GeometryBasics' },
       { path: '/points-lines-mesh', component: './PointsLinesMesh' },
+      { path: '/mountain-terrain', component: './MountainTerrain' },
     ],
   },
 ];

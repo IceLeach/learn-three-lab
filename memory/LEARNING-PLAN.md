@@ -177,11 +177,10 @@
 ## 当前定位
 
 - M00 已完成；M01 进行中：第 4–6 节已学完，`/cube` 与 `/camera-frustum` 可用。
-- M02 进行中：第 7 节《BufferGeometry》、第 8 节《点、线、网格模型》已学完。
-- 现有 demo：`/geometry-basics`（顶点/索引/4 三角形）、`/points-lines-mesh`（五种渲染方式）。
-- 笔记：[004](./notes/004-BufferGeometry顶点与索引.md)、[005](./notes/005-点线网格模型.md)。
-- 下一节：**第 9 节《实战：随机山脉地形》**，用 PlaneGeometry 顶点 + 随机高度做第一个综合练习。
-- 已缓存：介绍、4、5、6、7、8、300，正文缓存永久有效。
+- M02 进行中：第 7–9 节已学完，`/geometry-basics`、`/points-lines-mesh`、`/mountain-terrain` 可用。
+- 笔记：[004](./notes/004-BufferGeometry顶点与索引.md)、[005](./notes/005-点线网格模型.md)、[006](./notes/006-随机山脉地形.md)。
+- 下一节：**第 10 节《材质颜色和纹理贴图》**，开始 UV、贴图与颜色空间。
+- 已缓存：介绍、4、5、6、7、8、9、300，正文缓存永久有效。
 - 不要跳到 shader；先把坐标系、几何体、变换打牢。
 
 ## 资料优先级

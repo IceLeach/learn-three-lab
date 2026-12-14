@@ -14,6 +14,7 @@ const Guide: React.FC = () => {
             <li><Link to='/camera-frustum'>深入理解透视相机与视椎体</Link></li>
             <li><Link to='/geometry-basics'>BufferGeometry：顶点与索引</Link></li>
             <li><Link to='/points-lines-mesh'>点模型、线模型、网格模型</Link></li>
+            <li><Link to='/mountain-terrain'>实战：随机山脉地形</Link></li>
           </ul>
         </Typography.Paragraph>
       </Typography>

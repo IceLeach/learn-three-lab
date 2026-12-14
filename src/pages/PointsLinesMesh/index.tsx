@@ -14,6 +14,7 @@ import {
   Mesh,
   MeshBasicMaterial,
   PerspectiveCamera,
+  PlaneGeometry,
   Points,
   PointsMaterial,
   Scene,
@@ -54,6 +55,8 @@ const PointsLinesMesh: React.FC = () => {
       50, -50, 0,
       50, 50, 0,
       -50, 50, 0,
+      -50, -50, 50,
+      50, -50, 50,
     ];
 
     const lineGeometry = new BufferGeometry();
@@ -94,7 +97,10 @@ const PointsLinesMesh: React.FC = () => {
     });
     const mesh = new Mesh(meshGeometry, meshMaterial);
 
-    scene.add(points, line, lineLoop, lineSegments, mesh);
+    const planeGeometry = new PlaneGeometry(100, 100, 2, 3);
+    const planeMesh = new Mesh(planeGeometry, meshMaterial);
+
+    scene.add(points, line, lineLoop, lineSegments, mesh, planeMesh);
 
     // 相机
     const camera = new PerspectiveCamera(60, 1, 1, 1000);
@@ -127,7 +133,7 @@ const PointsLinesMesh: React.FC = () => {
     controls.update();
 
     // GUI
-    const MODES = ['Points', 'Line', 'LineLoop', 'LineSegments', 'Mesh'] as const;
+    const MODES = ['Points', 'Line', 'LineLoop', 'LineSegments', 'Mesh', 'PlaneMesh'] as const;
     type Mode = (typeof MODES)[number];
 
     const objects: Record<Mode, Points | Line | LineLoop | LineSegments | Mesh> = {
@@ -136,14 +142,16 @@ const PointsLinesMesh: React.FC = () => {
       LineLoop: lineLoop,
       LineSegments: lineSegments,
       Mesh: mesh,
+      PlaneMesh: planeMesh,
     };
 
     const infoMap: Record<Mode, string> = {
-      Points: '4 个点',
-      Line: '3 条线段（折线）',
-      LineLoop: '4 条线段（闭合）',
-      LineSegments: '2 条线段（每 2 点一组）',
+      Points: '6 个点',
+      Line: '5 条线段（折线）',
+      LineLoop: '6 条线段（闭合）',
+      LineSegments: '3 条线段（每 2 点一组）',
       Mesh: '2 个三角形',
+      PlaneMesh: '12 个三角形',
     };
 
     const settings = { mode: 'Points' as Mode };
@@ -210,6 +218,7 @@ const PointsLinesMesh: React.FC = () => {
       controls.dispose();
       lineGeometry.dispose();
       meshGeometry.dispose();
+      planeGeometry.dispose();
       pointsMaterial.dispose();
       lineMaterial.dispose();
       loopMaterial.dispose();

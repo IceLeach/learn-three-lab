@@ -8,7 +8,7 @@
 | --- | --- | --- | --- | --- |
 | M00 | 工程基线 | ✅ | `/cube` | [000-项目基线.md](./notes/000-项目基线.md) |
 | M01 | 渲染三件套与动画循环 | 🔄 | `/cube`、`/camera-frustum` | [001](./notes/001-第一个3D场景.md) · [002](./notes/002-dat-gui可视化调试.md) · [003](./notes/003-透视相机与视椎体.md) |
-| M02 | 几何体与变换 | 🔄 | `/geometry-basics`、`/points-lines-mesh` | [004](./notes/004-BufferGeometry顶点与索引.md) · [005](./notes/005-点线网格模型.md) |
+| M02 | 几何体与变换 | 🔄 | `/geometry-basics`、`/points-lines-mesh`、`/mountain-terrain` | [004](./notes/004-BufferGeometry顶点与索引.md) · [005](./notes/005-点线网格模型.md) · [006](./notes/006-随机山脉地形.md) |
 | M03 | 材质 | ⬜ | — | ⬜ |
 | M04 | 光照与阴影 | ⬜ | — | ⬜ |
 | M05 | 纹理与颜色管理 | ⬜ | — | ⬜ |
@@ -33,7 +33,8 @@
 - [x] 第 6 节：校准 fov / 视椎体
 - [x] 第 7 节：BufferGeometry（M02 开始）
 - [x] 第 8 节：点/线/网格模型
-- [ ] 第 9 节：随机山脉地形（综合练习）
+- [x] 第 9 节：随机山脉地形（综合练习）
+- [ ] 第 10 节：材质颜色和纹理贴图
 
 ## 会话日志
 
@@ -234,6 +235,32 @@
 2. 第 9 节：随机山脉地形，开始综合运用 BufferGeometry + 光照/材质。
 3. 之后第 10 节纹理，进入 M05。
 
+### 2026-12-14 · 第 9 节：随机山脉地形
+
+**用户练习复盘**
+
+- 第 8 节三种线模型、面剔除理解正确。
+- 用户给 demo 加了 2 个顶点（共 6 个）和 PlaneMesh 模式；已同步 GUI 图元数量（6 点 / 5 线 / 6 线 / 3 线 / 2 三角形 / 12 三角形），并补上 planeGeometry 的 dispose。
+- 用户发现 `PlaneGeometry` 没有 `.position`：已在 005 笔记解释 `mesh.position`（Object3D 变换）与 `geometry.attributes.position`（顶点数据）的区别。
+
+**做了什么**
+
+- 新增 `/mountain-terrain`：`PlaneGeometry(300,300,100,100)` + `simplex-noise` 生成地形。
+- 支持噪声缩放、高度、起伏动画、自动旋转、线框、颜色、坐标轴、重置。
+- 写 [006-随机山脉地形.md](./notes/006-随机山脉地形.md)：噪音 vs 随机、顶点读写、needsUpdate、旋转、动画、法线坑、练习。
+- 验证：`tsc --noEmit` 通过；浏览器截图地形正常（[006-mountain-terrain.png](./notes/assets/006-mountain-terrain.png)），面板显示 10201 顶点 / 20000 三角形。
+
+**本轮结论**
+
+- 地形 = 高分段平面 + 连续噪音高度 + 旋转；`positions.setZ` 改的是本地 z。
+- `needsUpdate` 是顶点改动的开关；受光材质还需要重算法线。
+
+**下一步**
+
+1. 用户完成 006 的练习，重点尝试换成 Lambert/Standard 并 `computeVertexNormals()`。
+2. 第 10 节：材质颜色和纹理贴图，进入 UV 与颜色空间。
+3. 之后第 11 节 UV 与 UV 动画。
+
 ## 章节/主题记录
 
 | 日期 | 主题 | Demo | 关键收获 | 笔记 |
@@ -244,6 +271,7 @@
 | 2026-12-11 | 透视相机与视椎体（第 6 节） | `/camera-frustum` | 视椎体 6 平面、near/far 裁剪、CameraHelper 双相机 | [003](./notes/003-透视相机与视椎体.md) |
 | 2026-12-14 | BufferGeometry（第 7 节） | `/geometry-basics` | 顶点/索引、索引复用、Box 24 顶点 | [004](./notes/004-BufferGeometry顶点与索引.md) |
 | 2026-12-14 | 点、线、网格模型（第 8 节） | `/points-lines-mesh` | Points/Line/LineLoop/LineSegments/Mesh、正反面 | [005](./notes/005-点线网格模型.md) |
+| 2026-12-14 | 随机山脉地形（第 9 节） | `/mountain-terrain` | 分段平面、simplex-noise、顶点位移、needsUpdate | [006](./notes/006-随机山脉地形.md) |
 
 ## 待办池
 
@@ -252,7 +280,8 @@
 - [x] 第 6 节：透视相机与视椎体
 - [x] 第 7 节：BufferGeometry 手写四边形
 - [x] 第 8 节：点/线/网格模型
-- [ ] 第 9 节：随机山脉地形
+- [x] 第 9 节：随机山脉地形
+- [ ] 第 10 节：材质颜色和纹理贴图
 - [ ] 精读小册 19 / 32，并做笔记
 - [ ] 给 `ThreePage` 增加可选的 `onResize`/状态槽？先不抽象，避免过度设计
 - [ ] M02：`GeometryPlayground`
