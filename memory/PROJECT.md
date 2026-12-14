@@ -110,6 +110,27 @@ antd `Typography` 导航页，列出所有 demo 的 `<Link>`。新增 demo 时�
 - 改参数时同时调用 `debugCamera.updateProjectionMatrix()` 与 `cameraHelper.update()`；`near >= far` 时自动修正 far。
 - 清理：helper 的 geometry/material、GUI、controls、renderer 全部释放。
 
+### `/geometry-basics` GeometryBasics（小册第 7 节）
+
+2026-12-14 新增，用于理解 `BufferGeometry`：
+
+- 用 `Float32Array` + `BufferAttribute` 手写一个居中的四边形（-50..50，位于 XY 平面），练习后拆成 4 个三角形。
+- 索引版：5 个 position 顶点 + 12 个索引（4 个三角形共享中心点）。
+- 不索引版：12 个 position 顶点（每个三角形各存一份，重复 8 个）。
+- GUI：顶点数/索引数只读显示（5/12 ↔ 12/0）、索引开关、线框、颜色、坐标轴、重置。
+- `MeshBasicMaterial` + `DoubleSide`，先专注几何结构，不引入光照变量。
+- 清理：两份 geometry、material、GUI、controls、renderer 全部释放。
+
+### `/points-lines-mesh` PointsLinesMesh（小册第 8 节）
+
+2026-12-14 新增，用于对比三种渲染方式：
+
+- 同一份 4 个顶点（居中正方形），分别创建 `Points`、`Line`、`LineLoop`、`LineSegments`、`Mesh`。
+- 点/线使用不带索引的 geometry；`Mesh` 使用带索引的 geometry（2 个三角形）。
+- GUI：渲染方式下拉、点大小、Mesh 线框、面剔除（FrontSide/DoubleSide/BackSide）、坐标轴、重置。
+- 图元信息只读显示：4 个点 / 3 条线段 / 4 条线段 / 2 条线段 / 2 个三角形。
+- 清理：两份 geometry、5 个材质、GUI、controls、renderer 全部释放。
+
 ### 基线渲染参数（three r187）
 
 - 颜色管理默认开启（`ColorManagement.enabled = true`），渲染器默认 `outputColorSpace = SRGBColorSpace`。

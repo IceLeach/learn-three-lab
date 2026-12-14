@@ -8,7 +8,7 @@
 | --- | --- | --- | --- | --- |
 | M00 | 工程基线 | ✅ | `/cube` | [000-项目基线.md](./notes/000-项目基线.md) |
 | M01 | 渲染三件套与动画循环 | 🔄 | `/cube`、`/camera-frustum` | [001](./notes/001-第一个3D场景.md) · [002](./notes/002-dat-gui可视化调试.md) · [003](./notes/003-透视相机与视椎体.md) |
-| M02 | 几何体与变换 | ⬜ | — | ⬜ |
+| M02 | 几何体与变换 | 🔄 | `/geometry-basics`、`/points-lines-mesh` | [004](./notes/004-BufferGeometry顶点与索引.md) · [005](./notes/005-点线网格模型.md) |
 | M03 | 材质 | ⬜ | — | ⬜ |
 | M04 | 光照与阴影 | ⬜ | — | ⬜ |
 | M05 | 纹理与颜色管理 | ⬜ | — | ⬜ |
@@ -31,7 +31,9 @@
 - [x] 按第 4 节重构 `Cube`：cleanup / resize / DPR（首轮）
 - [x] 第 5 节：加回 lil-gui 调试面板
 - [x] 第 6 节：校准 fov / 视椎体
-- [ ] 第 7 节：BufferGeometry（M02 开始）
+- [x] 第 7 节：BufferGeometry（M02 开始）
+- [x] 第 8 节：点/线/网格模型
+- [ ] 第 9 节：随机山脉地形（综合练习）
 
 ## 会话日志
 
@@ -186,6 +188,52 @@
 - 浏览器级验证：用 CDP 把 GUI 的 z 滑条从 0 改到 -200，视椎体整体沿 -z 后移；截图存 [notes/assets/003-z-moved.png](./notes/assets/003-z-moved.png)。
 - 下一节：第 7 节 BufferGeometry，开始 M02。
 
+### 2026-12-14 · 第 7 节：BufferGeometry
+
+**做了什么**
+
+- 新增 `/geometry-basics`：手写四边形，索引版 4 顶点 + 6 索引，不索引版 6 顶点。
+- GUI 显示顶点数/索引数，支持切换索引、线框、颜色、坐标轴、重置。
+- 写 [004-BufferGeometry顶点与索引.md](./notes/004-BufferGeometry顶点与索引.md)：position/index、两种存法对比、Plane/Box 实际数据、Box 为什么是 24 个 position 顶点、踩坑、自测、练习。
+- 验证：`tsc --noEmit` 通过；浏览器截图 + CDP 实际切换“线框 + 不使用索引”，面板从 4/6 变为 6/0，线框显示两个三角形（[004-buffer-geometry.png](./notes/assets/004-buffer-geometry.png)、[004-wireframe.png](./notes/assets/004-wireframe.png)）。
+
+**本轮结论**
+
+- `Mesh` 的几何体本质是“顶点 + 三角形 + 索引”；索引是显存优化，不改变渲染结果。
+- `BoxGeometry` 的 position 是 24 个顶点（每面 4 个，为了独立法线/UV），不是 8 个，也不是 36 个；36 是索引数。
+
+**下一步**
+
+1. 用户完成 004 的练习，重点是用 5 个顶点把四边形拆成 4 个三角形。
+2. 第 8 节：点模型、线模型、网格模型，把“数据”和“绘制方式”分开。
+3. 之后第 9 节随机山脉地形，开始综合运用几何体。
+
+### 2026-12-14 · 第 8 节：点、线、网格模型
+
+**用户练习复盘**
+
+- 第 7 节理解正确：4/6 是“4 个实际点 + 6 个索引（复用）”，6/0 是“6 个实际点、无索引”。
+- 用户把四边形改成 4 个三角形（5 顶点 + 12 索引）；已把不索引版同步为 12 顶点，面板数字更新为 5/12 ↔ 12/0，并截图验证线框确实是 4 个三角形。
+
+**做了什么**
+
+- 新增 `/points-lines-mesh`：同一份 4 个顶点，分别渲染 `Points`、`Line`、`LineLoop`、`LineSegments`、`Mesh`。
+- GUI：渲染方式、点大小、Mesh 线框、面剔除、坐标轴、重置；图元信息只读显示。
+- 写 [005-点线网格模型.md](./notes/005-点线网格模型.md)：三种模型、Line/LineLoop/LineSegments 区别、正反面、分段、踩坑、自测、练习。
+- 验证：`tsc --noEmit` 通过；浏览器截图 + CDP 切换 LineLoop/Mesh 正常，Mesh 线框显示 2 个三角形（[005-points.png](./notes/assets/005-points.png)、[005-lineloop.png](./notes/assets/005-lineloop.png)、[005-mesh.png](./notes/assets/005-mesh.png)）。
+
+**本轮结论**
+
+- 几何体是“数据”，`Points/Line/LineSegments/LineLoop/Mesh` 是“画法”；
+- `Line` 按顶点顺序连线，`LineLoop` 收尾，`LineSegments` 每两个点一组；
+- `Mesh` 才有三角形与正反面，材质 `side` 决定单面/双面。
+
+**下一步**
+
+1. 用户完成 005 的练习，重点体验 `Line`、`LineLoop`、`LineSegments` 的线段数量差异。
+2. 第 9 节：随机山脉地形，开始综合运用 BufferGeometry + 光照/材质。
+3. 之后第 10 节纹理，进入 M05。
+
 ## 章节/主题记录
 
 | 日期 | 主题 | Demo | 关键收获 | 笔记 |
@@ -194,13 +242,17 @@
 | 2026-12-09 | 第一个 3D 场景（第 4 节） | `/cube` | Scene/Camera/Renderer 分工、视椎体、r155+ 光照单位 | [001](./notes/001-第一个3D场景.md) |
 | 2026-12-10 | dat.gui 可视化调试（第 5 节） | `/cube` | 控件类型、onChange、updateDisplay、GUI 销毁 | [002](./notes/002-dat-gui可视化调试.md) |
 | 2026-12-11 | 透视相机与视椎体（第 6 节） | `/camera-frustum` | 视椎体 6 平面、near/far 裁剪、CameraHelper 双相机 | [003](./notes/003-透视相机与视椎体.md) |
+| 2026-12-14 | BufferGeometry（第 7 节） | `/geometry-basics` | 顶点/索引、索引复用、Box 24 顶点 | [004](./notes/004-BufferGeometry顶点与索引.md) |
+| 2026-12-14 | 点、线、网格模型（第 8 节） | `/points-lines-mesh` | Points/Line/LineLoop/LineSegments/Mesh、正反面 | [005](./notes/005-点线网格模型.md) |
 
 ## 待办池
 
 - [x] M01：`Cube` 第 4 节基线重构（cleanup / resize / DPR）
 - [x] 第 5 节：lil-gui 面板（颜色、位置、灯光强度）
 - [x] 第 6 节：透视相机与视椎体
-- [ ] 第 7 节：BufferGeometry 手写三角形
+- [x] 第 7 节：BufferGeometry 手写四边形
+- [x] 第 8 节：点/线/网格模型
+- [ ] 第 9 节：随机山脉地形
 - [ ] 精读小册 19 / 32，并做笔记
 - [ ] 给 `ThreePage` 增加可选的 `onResize`/状态槽？先不抽象，避免过度设计
 - [ ] M02：`GeometryPlayground`

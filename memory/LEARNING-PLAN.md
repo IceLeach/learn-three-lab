@@ -176,12 +176,13 @@
 
 ## 当前定位
 
-- M00 已完成；M01 进行中：第 4 节《第一个 3D 场景》、第 5 节《dat.gui 可视化调试》、第 6 节《深入理解透视相机和视椎体》已学完并完成练习复盘（含 CameraHelper 移动矩阵修复）。
-- 现有 demo：`/cube`（Scene/Camera/Renderer + GUI）、`/camera-frustum`（CameraHelper + 双相机）。
-- 笔记：[001](./notes/001-第一个3D场景.md)、[002](./notes/002-dat-gui可视化调试.md)、[003](./notes/003-透视相机与视椎体.md)。
-- 下一节：**第 7 节《BufferGeometry：顶点生成各种几何体》**，进入 M02；然后第 8 节点/线/网格模型。
-- 已缓存：介绍、4、5、6、300，正文缓存永久有效；按学习进度 `read N` 按需缓存。
-- 不要跳到 shader；先把 M01/M02 的坐标系与几何体打牢。
+- M00 已完成；M01 进行中：第 4–6 节已学完，`/cube` 与 `/camera-frustum` 可用。
+- M02 进行中：第 7 节《BufferGeometry》、第 8 节《点、线、网格模型》已学完。
+- 现有 demo：`/geometry-basics`（顶点/索引/4 三角形）、`/points-lines-mesh`（五种渲染方式）。
+- 笔记：[004](./notes/004-BufferGeometry顶点与索引.md)、[005](./notes/005-点线网格模型.md)。
+- 下一节：**第 9 节《实战：随机山脉地形》**，用 PlaneGeometry 顶点 + 随机高度做第一个综合练习。
+- 已缓存：介绍、4、5、6、7、8、300，正文缓存永久有效。
+- 不要跳到 shader；先把坐标系、几何体、变换打牢。
 
 ## 资料优先级
 
