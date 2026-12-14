@@ -176,7 +176,7 @@
 
 ## 当前定位
 
-- M00 已完成；M01 进行中：第 4 节《第一个 3D 场景》、第 5 节《dat.gui 可视化调试》、第 6 节《深入理解透视相机和视椎体》已学完。
+- M00 已完成；M01 进行中：第 4 节《第一个 3D 场景》、第 5 节《dat.gui 可视化调试》、第 6 节《深入理解透视相机和视椎体》已学完并完成练习复盘（含 CameraHelper 移动矩阵修复）。
 - 现有 demo：`/cube`（Scene/Camera/Renderer + GUI）、`/camera-frustum`（CameraHelper + 双相机）。
 - 笔记：[001](./notes/001-第一个3D场景.md)、[002](./notes/002-dat-gui可视化调试.md)、[003](./notes/003-透视相机与视椎体.md)。
 - 下一节：**第 7 节《BufferGeometry：顶点生成各种几何体》**，进入 M02；然后第 8 节点/线/网格模型。

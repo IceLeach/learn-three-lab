@@ -164,6 +164,28 @@
 2. 第 7 节 BufferGeometry：顶点、索引、法线、UV，手写三角形/立方体。
 3. 然后第 8 节点/线/网格模型，进入 M02。
 
+### 2026-12-14 · 第 6 节练习复盘
+
+**用户完成情况**
+
+- near 100→250：观察到可视范围变小，方向正确；补充精确解释：近裁剪面本身变大，缩小的是 near–far 的纵深。
+- aspect 1/1：视椎体变正方形，正确。
+- 给 `debugCamera.position.z` 加了滑条（第 97 行），但拖动无效果——暴露了 CameraHelper 的矩阵更新问题。
+- near=0：视野消失，并查到官方文档明确 near 必须大于 0，正确。
+
+**修复**
+
+- 根因：`debugCamera` 不在 scene 中，`matrixWorld` 不会自动更新；`CameraHelper.matrix` 引用它，但 `cameraHelper.update()` 只重算投影线框，不重算变换矩阵。
+- `updateFrustum` 增加：`debugCamera.updateMatrixWorld()` + `cameraHelper.updateMatrixWorld(true)`。
+- 重置函数改为直接调用 `updateFrustum()`；`position.z` 滑条现在有效。
+- 在 003 笔记新增“练习复盘”，并补充 near=0 的投影矩阵原因。
+
+**验证**
+
+- `tsc --noEmit` 通过。
+- 浏览器级验证：用 CDP 把 GUI 的 z 滑条从 0 改到 -200，视椎体整体沿 -z 后移；截图存 [notes/assets/003-z-moved.png](./notes/assets/003-z-moved.png)。
+- 下一节：第 7 节 BufferGeometry，开始 M02。
+
 ## 章节/主题记录
 
 | 日期 | 主题 | Demo | 关键收获 | 笔记 |

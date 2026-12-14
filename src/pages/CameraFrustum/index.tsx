@@ -83,6 +83,11 @@ const CameraFrustum: React.FC = () => {
         gui.controllersRecursive().forEach((controller) => controller.updateDisplay());
       }
       debugCamera.updateProjectionMatrix();
+      // 相机不在场景里，renderer 不会帮它更新 matrixWorld；
+      // CameraHelper 的 matrix 引用的是 camera.matrixWorld，所以要先手动更新相机矩阵，
+      // 再强制 helper 重算 matrixWorld，位置变化才会反映到视椎体线框上。
+      debugCamera.updateMatrixWorld();
+      cameraHelper.updateMatrixWorld(true);
       cameraHelper.update();
     };
 
@@ -94,6 +99,7 @@ const CameraFrustum: React.FC = () => {
       .onChange(updateFrustum);
     cameraFolder.add(debugCamera, 'near', 0.1, 250, 1).name('near').onChange(updateFrustum);
     cameraFolder.add(debugCamera, 'far', 300, 900, 10).name('far').onChange(updateFrustum);
+    cameraFolder.add(debugCamera.position, 'z', -400, 0, 10).name('z').onChange(updateFrustum);
 
     const displayFolder = gui.addFolder('显示');
     displayFolder.add(cameraHelper, 'visible').name('显示视椎体');
@@ -104,8 +110,8 @@ const CameraFrustum: React.FC = () => {
       debugCamera.aspect = 16 / 9;
       debugCamera.near = 100;
       debugCamera.far = 300;
-      debugCamera.updateProjectionMatrix();
-      cameraHelper.update();
+      debugCamera.position.z = 0;
+      updateFrustum();
 
       camera.position.set(320, 240, 380);
       controls.target.set(0, 0, -120);
